@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Sales Enquiry</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+    body { min-height: 100vh; display: flex; flex-direction: column; background: #f8fafc; color: #0f172a; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; }
+    .nav-inner { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { text-decoration: none; font-weight: 700; color: #0f172a; }
+    nav a { margin-left: 16px; text-decoration: none; color: #64748b; font-size: 0.9rem; font-weight: 500; }
+    nav a:hover { color: #4f46e5; }
+    main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 32px 16px; }
+    .card { width: 100%; max-width: 520px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05); }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; }
+    p { color: #64748b; font-size: 0.92rem; margin-bottom: 20px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 14px; font-size: 0.95rem; outline: none; }
+    input:focus, textarea:focus { border-color: #4f46e5; }
+    button { width: 100%; padding: 12px; background: #4f46e5; color: #fff; border: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+    button:hover { background: #4338ca; }
+    .msg { padding: 12px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 16px; }
+    .success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    footer { border-top: 1px solid #e2e8f0; text-align: center; padding: 16px; font-size: 0.8rem; color: #64748b; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="brand">Sales Enquiry Classifier</a>
+      <nav>
+        <a href="/">Classifier</a>
+        <a href="/contact" style="color:#4f46e5;">Contact Form</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Contact Sales</h1>
+      <p>Have a question about pricing, delivery, or products? Send us a message—our system automatically routes it to the right team.</p>
+
+      {% if success %}
+        <div class="msg success">Thanks, <strong>{{ submitted_name }}</strong>! Your enquiry has been received and automatically categorized for our team. Check the <a href="/" style="color:#065f46; font-weight:600;">Dashboard</a> to see it.</div>
+      {% endif %}
+      {% if error %}
+        <div class="msg error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <label for="name">Your Name</label>
+        <input id="name" name="name" type="text" placeholder="e.g., Arjun Kumar" />
+
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" />
+
+        <label for="message">Your Enquiry *</label>
+        <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required></textarea>
+
+        <button type="submit">Send Enquiry</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>Sales Enquiry Classifier &bull; Customer Portal Demo</footer>
+</body>
+</html>

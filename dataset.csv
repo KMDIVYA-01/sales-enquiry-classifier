@@ -1,0 +1,205 @@
+text,label
+"What is the price of this gaming laptop?",Price Enquiry
+"Can you tell me how much the 128GB smartphone costs?",Price Enquiry
+"Could you send me a quotation for five office desktops?",Price Enquiry
+"What is the total cost of the wireless noise-cancelling headphones?",Price Enquiry
+"How much does the 4K monitor retail for?",Price Enquiry
+"I would like to know the rate per unit for this tablet.",Price Enquiry
+"Is the listed price inclusive of GST and taxes?",Price Enquiry
+"What is the current market price of the latest flagship phone?",Price Enquiry
+"Can you provide a price breakdown for the laptop accessories?",Price Enquiry
+"How much extra do I have to pay for the 1TB storage upgrade?",Price Enquiry
+"Please share the price list for your business laptops.",Price Enquiry
+"What is the cost of replacing a damaged laptop charger?",Price Enquiry
+"How much is the standard smart watch?",Price Enquiry
+"Could you quote a price for ten mechanical keyboards?",Price Enquiry
+"What is the starting price for your student laptop series?",Price Enquiry
+"Are there any hidden charges besides the base price?",Price Enquiry
+"Tell me the exact amount payable for this Bluetooth speaker.",Price Enquiry
+"How much does the 27-inch curved display cost?",Price Enquiry
+"I need a formal cost estimate for our college computer lab.",Price Enquiry
+"What is the difference in price between the Pro and Lite models?",Price Enquiry
+"How much do I pay monthly if I choose an EMI option?",Price Enquiry
+"Could you confirm the unit price of this ergonomic mouse?",Price Enquiry
+"What is the MRP on the box of this external SSD?",Price Enquiry
+"Please email me the updated pricing sheet for tablets.",Price Enquiry
+"How expensive is the flagship camera phone compared to last year?",Price Enquiry
+"What would be the approximate bill for two printers and ink?",Price Enquiry
+"Can you give me the exact cost including the extended plan?",Price Enquiry
+"How much is the entry-level Chromebook?",Price Enquiry
+"I want to check the price tag on the new wireless earbuds.",Price Enquiry
+"What is the renewal fee for the software license?",Price Enquiry
+"Does this phone support 5G connectivity?",Product Information
+"What is the battery life of this ultrabook on a single charge?",Product Information
+"Is this laptop available in silver or midnight blue?",Product Information
+"Does the tablet come with a stylus inside the box?",Product Information
+"What processor is installed inside this desktop PC?",Product Information
+"Can I expand the RAM on this notebook later?",Product Information
+"Is the smartphone water and dust resistant?",Product Information
+"What is the refresh rate of the monitor display?",Product Information
+"Does this printer support wireless scanning and copying?",Product Information
+"How many USB-C ports are available on this laptop?",Product Information
+"Are these headphones compatible with both Android and iOS?",Product Information
+"What is the resolution of the rear camera on this phone?",Product Information
+"Is the keyboard backlit for typing in the dark?",Product Information
+"How much internal storage is free out of the box?",Product Information
+"Does the product include an international warranty?",Product Information
+"What material is used for the outer body of this laptop?",Product Information
+"Is there a fingerprint sensor on this budget smartphone?",Product Information
+"Can this power bank fast-charge a laptop?",Product Information
+"Do you have the 256GB variant currently in stock?",Product Information
+"What operating system comes pre-installed on this machine?",Product Information
+"Does the webcam record in full HD 1080p?",Product Information
+"How heavy is this laptop for daily travel?",Product Information
+"Is the screen protected by Gorilla Glass?",Product Information
+"Does this router support Wi-Fi 6 technology?",Product Information
+"Can I connect two external monitors to this docking station?",Product Information
+"Are the ear cushions replaceable on this headset?",Product Information
+"Does this device support dual SIM cards?",Product Information
+"What is the warranty coverage for accidental damage?",Product Information
+"Is there a dedicated graphics card in this model?",Product Information
+"Does the smart watch track blood oxygen levels?",Product Information
+"I want to order 10 laptops for my startup team.",Purchase Enquiry
+"How do I place an order for this smartphone right now?",Purchase Enquiry
+"I would like to buy two wireless mice and a keyboard.",Purchase Enquiry
+"Please process an order for five 24-inch monitors.",Purchase Enquiry
+"Can I reserve three units of the tablet and pay online?",Purchase Enquiry
+"I am ready to purchase the gaming PC we discussed earlier.",Purchase Enquiry
+"Where do I proceed to checkout for this smart watch?",Purchase Enquiry
+"We want to confirm our purchase order for 15 headsets.",Purchase Enquiry
+"I'd like to grab the silver 512GB laptop today.",Purchase Enquiry
+"How can I complete the payment to finalize my order?",Purchase Enquiry
+"Can I buy this product directly from your website?",Purchase Enquiry
+"I want to make a bulk purchase of 50 USB flash drives.",Purchase Enquiry
+"Please add this printer to my invoice and confirm the order.",Purchase Enquiry
+"I am interested in buying the new earbuds immediately.",Purchase Enquiry
+"Do you accept credit cards and UPI for placing an order?",Purchase Enquiry
+"I want to book one unit of the upcoming flagship phone.",Purchase Enquiry
+"Can I place an order over the phone with your sales team?",Purchase Enquiry
+"We are ready to buy the server equipment this week.",Purchase Enquiry
+"Please send me the payment link so I can purchase the laptop.",Purchase Enquiry
+"I need to order replacement batteries for our office laptops.",Purchase Enquiry
+"Can I purchase this monitor along with the mounting stand?",Purchase Enquiry
+"I want to buy a gift card or voucher for a friend's purchase.",Purchase Enquiry
+"How do I confirm my order quantity of 20 keyboards?",Purchase Enquiry
+"I'm ready to pay now and buy the tablet bundle.",Purchase Enquiry
+"Can I place a repeat order for the same cables I bought last month?",Purchase Enquiry
+"We would like to procure 12 desktops for our new branch.",Purchase Enquiry
+"I want to buy the black variant immediately.",Purchase Enquiry
+"Please help me complete my online purchase.",Purchase Enquiry
+"I am finalizing the order for our design team's monitors.",Purchase Enquiry
+"Can I order this item today for our upcoming event?",Purchase Enquiry
+"Do you offer discounts on bulk orders?",Discount Enquiry
+"Is there any student discount available on laptops?",Discount Enquiry
+"Are there festive season offers or cashback deals right now?",Discount Enquiry
+"Can I apply a promo code to get money off this phone?",Discount Enquiry
+"Do you provide a corporate discount for large companies?",Discount Enquiry
+"Is there a bank card offer if I pay with a credit card?",Discount Enquiry
+"What is the best discount you can give on five tablets?",Discount Enquiry
+"Are there any clearance sales on older smartphone models?",Discount Enquiry
+"Do you have a bundle deal if I buy a laptop and bag together?",Discount Enquiry
+"Can I trade in my old phone for an exchange discount?",Discount Enquiry
+"Are there any special coupons for first-time buyers?",Discount Enquiry
+"Will the price drop during your upcoming weekend sale?",Discount Enquiry
+"Do loyal repeat customers get a percentage off?",Discount Enquiry
+"Is there a flat discount on purchasing wireless accessories?",Discount Enquiry
+"Can you reduce the price slightly if I buy ten units?",Discount Enquiry
+"Are there any referral bonuses or promotional codes?",Discount Enquiry
+"Do you offer educational pricing for teachers and schools?",Discount Enquiry
+"Is there an introductory offer on the newly launched watch?",Discount Enquiry
+"What percentage discount applies to wholesale orders?",Discount Enquiry
+"Are refurbished products sold at a lower promotional rate?",Discount Enquiry
+"Do I get a discount for paying the full amount upfront?",Discount Enquiry
+"Are there any combo offers with the gaming headset?",Discount Enquiry
+"Can I stack two discount vouchers on a single purchase?",Discount Enquiry
+"Do you run a Black Friday or year-end clearance deal?",Discount Enquiry
+"Is there a special rate for non-profit organizations?",Discount Enquiry
+"How much can I save with the current summer sale?",Discount Enquiry
+"Do you offer any freebies or promotional gifts with this laptop?",Discount Enquiry
+"Is there a discount if I pick up the order from the store?",Discount Enquiry
+"Are there any limited-time flash deals on monitors today?",Discount Enquiry
+"Can you match the discounted price offered by a competitor?",Discount Enquiry
+"How many days will delivery take?",Delivery Enquiry
+"Do you deliver to rural pincodes across India?",Delivery Enquiry
+"Can I track my shipment using a tracking number?",Delivery Enquiry
+"Is express next-day delivery available for this smartphone?",Delivery Enquiry
+"When will my ordered laptop be dispatched from the warehouse?",Delivery Enquiry
+"Are there any extra shipping charges for cash on delivery?",Delivery Enquiry
+"Do you offer free shipping on orders above a certain amount?",Delivery Enquiry
+"Which courier partner will deliver my package?",Delivery Enquiry
+"Can I change my delivery address after placing the order?",Delivery Enquiry
+"What is the estimated arrival date for my monitor?",Delivery Enquiry
+"Do you ship electronics internationally?",Delivery Enquiry
+"Is same-day delivery possible within the city?",Delivery Enquiry
+"Why is my package delayed in transit?",Delivery Enquiry
+"Can I pick up my order from a nearby pickup point?",Delivery Enquiry
+"Will the delivery person call me before arriving?",Delivery Enquiry
+"How long does standard ground shipping usually take?",Delivery Enquiry
+"Can I reschedule the delivery to the weekend?",Delivery Enquiry
+"Do you provide safe packaging for fragile items like monitors?",Delivery Enquiry
+"Where is my order currently located?",Delivery Enquiry
+"Is signature confirmation required upon delivery?",Delivery Enquiry
+"Can you ship the bulk order directly to our branch office?",Delivery Enquiry
+"What happens if I am not home when the courier arrives?",Delivery Enquiry
+"Do you deliver on Sundays and public holidays?",Delivery Enquiry
+"How soon will I receive the shipping confirmation email?",Delivery Enquiry
+"Is transit insurance included in the shipping cost?",Delivery Enquiry
+"Can I split my delivery to two different addresses?",Delivery Enquiry
+"What is the shipping timeframe for remote locations?",Delivery Enquiry
+"How do I report a package that arrived damaged during shipping?",Delivery Enquiry
+"Do you offer scheduled delivery time slots?",Delivery Enquiry
+"How many business days does warehouse processing take before shipping?",Delivery Enquiry
+"What is the price of this bag?",Price Enquiry
+"How much does this leather jacket cost?",Price Enquiry
+"Can you tell me the total rate including GST?",Price Enquiry
+"Is this backpack waterproof?",Product Information
+"What sizes are available for these running shoes?",Product Information
+"Does this watch have a replaceable battery?",Product Information
+"I want to buy two of these sunglasses today.",Purchase Enquiry
+"How do I place an order for this hoodie?",Purchase Enquiry
+"Can I reserve this item and pick it up tomorrow?",Purchase Enquiry
+"Is there any festival offer running right now?",Discount Enquiry
+"Do students get a discount on this store?",Discount Enquiry
+"Can I apply a promo code at checkout?",Discount Enquiry
+"How many days will it take to deliver to my city?",Delivery Enquiry
+"Do you offer cash on delivery for this order?",Delivery Enquiry
+"Is express shipping available for this package?",Delivery Enquiry
+"Is this mouse available in other colors?",Product Information
+"Do you have this product in black or white?",Product Information
+"What color options are available for this item?",Product Information
+"Do you have this denim jacket in M size?",Stock & Availability
+"Is this shirt available in L size?",Stock & Availability
+"Do you have this product in stock?",Stock & Availability
+"What sizes are available for this jacket?",Stock & Availability
+"When will the blue color be back in stock?",Stock & Availability
+"Is size 9 available for these shoes?",Stock & Availability
+"How can I return this product?",Return & Refund
+"What is your refund policy?",Return & Refund
+"Can I exchange this for a larger size?",Return & Refund
+"Do you have this denim jacket in M size?",Stock & Availability
+"Is this jacket available in medium size?",Stock & Availability
+"Do you have size M in stock?",Stock & Availability
+"Is the denim jacket available in L size?",Stock & Availability
+"Do you have this shirt in small size?",Stock & Availability
+"Is this product currently in stock?",Stock & Availability
+"When will this item be back in stock?",Stock & Availability
+"Are there any units left of this bag?",Stock & Availability
+"Do you have size 10 for these shoes?",Stock & Availability
+"Is the black color variant in stock?",Stock & Availability
+"Is this t-shirt available in XL?",Stock & Availability
+"Can you check stock availability for this item?",Stock & Availability
+"Do you have this dress in blue color?",Stock & Availability
+"Is this model out of stock right now?",Stock & Availability
+"How many pieces of this jacket are available?",Stock & Availability
+"Where is my order right now? Please share the live tracking link.",Order Tracking
+"Can you send me the tracking link for my shipment?",Order Tracking
+"What is the current status of my order?",Order Tracking
+"How do I track my package?",Order Tracking
+"Please share my courier tracking number.",Order Tracking
+"Has my order been shipped yet?",Order Tracking
+"My package hasn't moved since yesterday, can you check the tracking status?",Order Tracking
+"I didn't receive my tracking ID after placing the order.",Order Tracking
+"Where is my parcel currently located?",Order Tracking
+"When will my order be out for delivery? Please share the live status.",Order Tracking
+"Can you track order ID 4521 for me?",Order Tracking
+"I need the AWB number or tracking details for my recent purchase.",Order Tracking

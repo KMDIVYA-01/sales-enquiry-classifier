@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Enquiry Classifier</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-gradient: radial-gradient(circle at top left, #eef2ff 0%, #f1f5f9 45%, #f8fafc 100%);
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --success: #10b981;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --bg-gradient: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 55%, #0b1120 100%);
+      --surface: #1e293b;
+      --surface-soft: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    body.dark header {
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.98rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a.btn-nav {
+      padding: 8px 16px;
+      background: var(--text);
+      color: var(--surface);
+      border-radius: 9px;
+    }
+
+    nav a.btn-nav:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Main Layout */
+    main {
+      width: 100%;
+      max-width: 960px;
+      margin: 40px auto 60px;
+      padding: 0 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+      max-width: 720px;
+      line-height: 1.55;
+    }
+
+    .chips-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chips-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .chip, button.primary, button.secondary, .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-size: 1.1rem;
+      background: var(--surface-soft);
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button.primary {
+      flex: 1;
+      padding: 14px 22px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+
+    button.primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      padding: 14px 24px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+    }
+
+    button.secondary:hover {
+      border-color: var(--muted);
+    }
+
+    .loader {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    /* Result Section */
+    .result-box {
+      display: none;
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .prediction {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .secondary-tags {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: -10px;
+      margin-bottom: 20px;
+    }
+
+    /* Probability Bars */
+    .prob-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .prob-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 64px;
+      align-items: center;
+      gap: 14px;
+      font-size: 1rem;
+    }
+
+    .prob-name {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .prob-row.top .prob-name,
+    .prob-row.top .prob-score {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .prob-track {
+      height: 11px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .prob-fill {
+      height: 100%;
+      background: #94a3b8;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .prob-row.top .prob-fill {
+      background: var(--accent);
+    }
+
+    .prob-score {
+      text-align: right;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Suggested Reply */
+    .reply-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .reply-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .reply-text {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Live Analytics Card */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 220px;
+      width: 100%;
+    }
+
+    /* History & Submissions */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .clear-history-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .clear-history-btn:hover {
+      color: #ef4444;
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent);
+    }
+
+    .submission-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .submission-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .submission-msg {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .history-tag {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Color-coded category badges */
+    .tag-price { background: #ecfdf5 !important; color: #047857 !important; border: 1px solid #a7f3d0; }
+    .tag-product { background: #eff6ff !important; color: #1d4ed8 !important; border: 1px solid #bfdbfe; }
+    .tag-purchase { background: #eef2ff !important; color: #4338ca !important; border: 1px solid #c7d2fe; }
+    .tag-discount { background: #f5f3ff !important; color: #6d28d9 !important; border: 1px solid #ddd6fe; }
+    .tag-delivery { background: #fffbeb !important; color: #b45309 !important; border: 1px solid #fde68a; }
+    .tag-stock { background: #ecfeff !important; color: #0e7490 !important; border: 1px solid #a5f3fc; }
+    .tag-return { background: #fff1f2 !important; color: #be123c !important; border: 1px solid #fecdd3; }
+    .tag-payment { background: #f0fdf4 !important; color: #15803d !important; border: 1px solid #bbf7d0; }
+    .tag-tracking { background: #f0f9ff !important; color: #0369a1 !important; border: 1px solid #bae6fd; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        Sales Enquiry Classifier
+        <span class="status-dot">Model Online</span>
+      </a>
+      <nav>
+        <a href="/" class="active">Classifier</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/contact">Contact Form</a>
+        <button id="themeBtn" class="theme-btn" type="button" onclick="toggleTheme()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Dark
+        </button>
+        {% if logged_in %}
+          <a href="/logout" class="btn-nav">Logout ({{ username }})</a>
+        {% else %}
+          <a href="/login" class="btn-nav">Admin Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1 class="hero-title">Classify customer enquiries instantly.</h1>
+      <p class="hero-sub">Enter a customer message to predict its sales category, compare probabilities, and copy a ready-made reply.</p>
+
+      <div class="chips-row">
+        <span class="chips-label">Try a sample:</span>
+        <button class="chip" type="button" onclick="useSample('What is the price of this bag?')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Price
+        </button>
+        <button class="chip" type="button" onclick="useSample('Is this mouse available in other colors?')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Product Info
+        </button>
+        <button class="chip" type="button" onclick="useSample('I want to buy 5 units for my office.')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Purchase
+        </button>
+        <button class="chip" type="button" onclick="useSample('Do you have any student discount right now?')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          Discount
+        </button>
+        <button class="chip" type="button" onclick="useSample('How many days will delivery take to Madurai?')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Delivery
+        </button>
+      </div>
+
+      <textarea id="enquiryInput" placeholder="Type a customer message... (Ctrl + Enter to analyze)"></textarea>
+
+      <div class="btn-row">
+        <button id="analyzeBtn" class="primary" type="button" onclick="analyzeEnquiry()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Analyze Enquiry
+        </button>
+        <button class="secondary" type="button" onclick="clearForm()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Clear
+        </button>
+      </div>
+
+      <div id="loader" class="loader"><div class="spinner"></div>Analyzing message...</div>
+      <div id="errorBox" class="error-box"></div>
+
+      <div id="resultBox" class="result-box">
+        <div class="result-top">
+          <span class="result-label">Predicted Category</span>
+          <span id="confidenceBadge" class="badge">0% confidence</span>
+        </div>
+        <div id="predictionText" class="prediction"></div>
+        <div id="secondaryTags" class="secondary-tags"></div>
+
+        <div id="probList" class="prob-list"></div>
+
+        <div class="reply-box">
+          <div class="reply-head">
+            <span>Suggested Reply</span>
+            <button id="copyBtn" class="copy-btn" type="button" onclick="copyReply()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <div id="replyText" class="reply-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analyticsSection" class="card" style="display: none;">
+      <div class="section-head">
+        <div class="section-title">Session Analytics</div>
+      </div>
+      <div class="analytics-grid">
+        <div class="kpi-stack">
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Total Analyzed</div>
+              <div id="kpiTotal" class="kpi-value">0</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Top Category</div>
+              <div id="kpiTop" class="kpi-value">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="historySection" class="card" style="display: none;">
+      <div class="section-head">
+        <div class="section-title">Recent Session History</div>
+        <button class="clear-history-btn" type="button" onclick="clearHistory()">Clear history</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    {% if submissions %}
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title">Recent Customer Submissions</div>
+        <span style="font-size: 0.85rem; color: var(--muted);">Click any message to analyze</span>
+      </div>
+      <ul class="history-list">
+        {% for sub in submissions[:5] %}
+        {% set cat_class = 'tag-discount' if 'Discount' in sub.category else ('tag-price' if 'Price' in sub.category else ('tag-product' if 'Product' in sub.category else ('tag-delivery' if 'Delivery' in sub.category else ('tag-stock' if 'Stock' in sub.category else ('tag-return' if 'Return' in sub.category else ('tag-payment' if 'Payment' in sub.category else ('tag-tracking' if 'Tracking' in sub.category else 'tag-purchase'))))))) %}
+        <li class="history-item" data-message="{{ sub.message }}" onclick="useSample(this.dataset.message)" title="Click to inspect full breakdown">
+          <div class="submission-meta">
+            <span class="submission-name">{{ sub.name }}</span>
+            <span class="submission-msg">{{ sub.message }}</span>
+          </div>
+          <span class="history-tag {{ cat_class }}">{{ sub.category }} ({{ sub.confidence }}%)</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+
+  <script>
+    const enquiryInput = document.getElementById("enquiryInput");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const loader = document.getElementById("loader");
+    const errorBox = document.getElementById("errorBox");
+    const resultBox = document.getElementById("resultBox");
+    const predictionText = document.getElementById("predictionText");
+    const secondaryTags = document.getElementById("secondaryTags");
+    const confidenceBadge = document.getElementById("confidenceBadge");
+    const probList = document.getElementById("probList");
+    const replyText = document.getElementById("replyText");
+    const copyBtn = document.getElementById("copyBtn");
+    const historySection = document.getElementById("historySection");
+    const historyList = document.getElementById("historyList");
+    const themeBtn = document.getElementById("themeBtn");
+    const analyticsSection = document.getElementById("analyticsSection");
+    const kpiTotal = document.getElementById("kpiTotal");
+    const kpiTop = document.getElementById("kpiTop");
+
+    let historyItems = [];
+    const categoryCounts = {};
+    let categoryChart = null;
+
+    const CHART_COLORS = {
+      "Price Enquiry": "#10b981",
+      "Product Information": "#3b82f6",
+      "Purchase Enquiry": "#6366f1",
+      "Discount Enquiry": "#8b5cf6",
+      "Delivery Enquiry": "#f59e0b",
+      "Stock & Availability": "#06b6d4",
+      "Return & Refund": "#f43f5e",
+      "Payment & Billing": "#22c55e",
+      "Order Tracking": "#0ea5e9",
+    };
+
+    function getCategoryClass(category) {
+      if (category.includes("Discount")) return "tag-discount";
+      if (category.includes("Price")) return "tag-price";
+      if (category.includes("Product")) return "tag-product";
+      if (category.includes("Delivery")) return "tag-delivery";
+      if (category.includes("Purchase")) return "tag-purchase";
+      if (category.includes("Stock")) return "tag-stock";
+      if (category.includes("Return")) return "tag-return";
+      if (category.includes("Payment")) return "tag-payment";
+      if (category.includes("Tracking")) return "tag-tracking";
+      return "";
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("dark");
+      themeBtn.innerHTML = isDark
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Light`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark`;
+      if (categoryChart) {
+        categoryChart.options.plugins.legend.labels.color = isDark ? "#cbd5e1" : "#334155";
+        categoryChart.update();
+      }
+    }
+
+    function useSample(text) {
+      enquiryInput.value = text;
+      enquiryInput.focus();
+    }
+
+    function clearForm() {
+      enquiryInput.value = "";
+      errorBox.style.display = "none";
+      resultBox.style.display = "none";
+      secondaryTags.style.display = "none";
+      enquiryInput.focus();
+    }
+
+    function clearHistory() {
+      historyItems = [];
+      historyList.innerHTML = "";
+      historySection.style.display = "none";
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+      resultBox.style.display = "none";
+    }
+
+    function updateAnalytics(category) {
+      categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+      const labels = Object.keys(categoryCounts);
+      const values = Object.values(categoryCounts);
+      const total = values.reduce((a, b) => a + b, 0);
+      const topCat = labels.reduce((a, b) => (categoryCounts[a] >= categoryCounts[b] ? a : b));
+
+      kpiTotal.textContent = total;
+      kpiTop.textContent = topCat;
+      analyticsSection.style.display = "block";
+
+      const colors = labels.map((l) => CHART_COLORS[l] || "#94a3b8");
+
+      if (categoryChart) {
+        categoryChart.data.labels = labels;
+        categoryChart.data.datasets[0].data = values;
+        categoryChart.data.datasets[0].backgroundColor = colors;
+        categoryChart.update();
+        return;
+      }
+
+      const isDark = document.body.classList.contains("dark");
+      const ctx = document.getElementById("categoryChart").getContext("2d");
+      categoryChart = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels,
+          datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: "transparent" }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "62%",
+          plugins: {
+            legend: {
+              position: "right",
+              labels: { boxWidth: 12, font: { size: 12 }, color: isDark ? "#cbd5e1" : "#334155" },
+            },
+          },
+        },
+      });
+    }
+
+    function addToHistory(message, category) {
+      historyItems.unshift({ message, category });
+      if (historyItems.length > 5) historyItems.pop();
+      historyList.innerHTML = "";
+      historyItems.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "history-item";
+        li.title = "Click to reload this message";
+        li.onclick = () => useSample(item.message);
+        const msgSpan = document.createElement("span");
+        msgSpan.textContent = item.message;
+        const tagSpan = document.createElement("span");
+        tagSpan.className = `history-tag ${getCategoryClass(item.category)}`;
+        tagSpan.textContent = item.category;
+        li.appendChild(msgSpan);
+        li.appendChild(tagSpan);
+        historyList.appendChild(li);
+      });
+      historySection.style.display = "block";
+    }
+
+    async function copyReply() {
+      await navigator.clipboard.writeText(replyText.textContent);
+      copyBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+      setTimeout(() => {
+        copyBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy`;
+      }, 1500);
+    }
+
+    async function analyzeEnquiry() {
+      const text = enquiryInput.value.trim();
+      errorBox.style.display = "none";
+      resultBox.style.display = "none";
+      if (!text) return showError("Please enter a customer enquiry message.");
+
+      loader.style.display = "flex";
+      analyzeBtn.disabled = true;
+
+      try {
+        const res = await fetch("/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        if (!res.ok) return showError(data.error || "Something went wrong.");
+
+        predictionText.textContent = data.mood;
+        confidenceBadge.textContent = `${data.confidence ?? 0}% confidence`;
+        replyText.textContent = data.reply || "";
+
+        secondaryTags.innerHTML = "";
+        if (data.secondary_intents && data.secondary_intents.length > 0) {
+          secondaryTags.style.display = "flex";
+          data.secondary_intents.forEach((intent) => {
+            const tag = document.createElement("span");
+            tag.className = `history-tag ${getCategoryClass(intent)}`;
+            tag.textContent = `+ ${intent}`;
+            secondaryTags.appendChild(tag);
+          });
+        } else {
+          secondaryTags.style.display = "none";
+        }
+
+        probList.innerHTML = "";
+        (data.probabilities || []).forEach((p, idx) => {
+          const row = document.createElement("div");
+          row.className = idx === 0 ? "prob-row top" : "prob-row";
+          row.innerHTML = `
+            <span class="prob-name">${p.label}</span>
+            <div class="prob-track"><div class="prob-fill" style="width:${p.score}%"></div></div>
+            <span class="prob-score">${p.score}%</span>`;
+          probList.appendChild(row);
+        });
+
+        resultBox.style.display = "block";
+        addToHistory(text, data.mood);
+        updateAnalytics(data.mood);
+      } catch {
+        showError("Cannot reach the backend. Make sure 'python app.py' is running.");
+      } finally {
+        loader.style.display = "none";
+        analyzeBtn.disabled = false;
+      }
+    }
+
+    enquiryInput.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analyzeEnquiry();
+    });
+  </script>
+</body>
+</html>
